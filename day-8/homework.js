@@ -29,6 +29,41 @@ console.log("Employee Count:", empolyees.length);
 //       taskList.appendChild(li);
 //     });
 
+// ```html
+// <ul id="task-list"></ul>
+// ```
+
+// Use `document.createElement()`, `textContent`, and `append()`.
+
+// 3. **Add task through a form**
+
+// Create a form with:
+
+// - Task title input
+// - Add Task button
+// - Empty `<ul id="task-list"></ul>`
+
+// On form submit:
+
+// - Use `event.preventDefault()`
+// - Read and trim the input value
+// - Add a task object to the array
+// - Re-render the task list
+// - Clear the input
+
+// 4. **Validate an empty task title**
+
+// Extend Homework 3. If the student submits an empty or spaces-only task title:
+
+// - Do not add a task
+// - Display `Please enter a task title` in:
+
+// ```html
+// <p id="form-message" role="status"></p>
+// ```
+
+// For a valid task, clear the error message.
+
 // 5. **Mini WorkHub task board**
 
 // Create a small page with:
@@ -78,6 +113,7 @@ console.log("Employee Count:", empolyees.length);
 //   input.value = "";
 //   renderTasks();
 // });
+// Start with two tasks. The student must be able to add a third task using both the **Add Task** button and the **Enter** key.
 
 // 6. **Task status filter**
 

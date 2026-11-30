@@ -13,17 +13,32 @@
 
 // Refer to HTML
 
-const tasks = [
-  { title: "Do the homework", status: "Done" },
-  { title: "Task 2", status: "Incomplete" },
-  { title: "Task 3", status: "Incomplete" },
-];
+// const tasks = [
+//   { title: "Do the homework", status: "Done" },
+//   { title: "Task 2", status: "Incomplete" },
+//   { title: "Task 3", status: "Incomplete" },
+// ];
+
+//javasript always use in Script tag
+const tasks = ["Task1 ", "Task 2", "Task 3"];
+function renderTasks(tasks) {
+    const taskList = document.querySelector("#task-list");
+
+    tasks.forEach((task) => {
+        const item = document.createElement("li");
+        item.textContent = task;
+        taskList.appendChild(item);
+    });
+}
+renderTasks(tasks);
 
 function taskCount() {
   const count = document.querySelector("#task-count");
   console.log(count.textContent);
 }
 taskCount();
+
+
 // Student homework
 // Build an HTML page with `#task-count` and an empty `<ul id="task-list">`.
 // Create an array of four tasks with title and status.

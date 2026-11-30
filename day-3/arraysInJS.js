@@ -49,8 +49,58 @@ console.log(taskList); // [ { id: 1, title: 'Task 1', status: 'TODO' }, { id: 2,
 taskList.length; // // 3
 numbers.length; // 6
 
-// Student homework
-// Create an array with four project names. Log the first, second, and last project using indexes and `length`.
-// Create a `shoppingTasks` array. Add two items with `push`, then remove the last one with `pop`.
-// Create an array with three task objects (`id`, `title`, `status`). Log the title of the third task.
+// ******************* Student homework *****************************
+
+// Create an array with four project names. 
+// Log the first, second, and last project using indexes and `length`.
+const sakti = ["Neha", "Mayyuri", "Jyoti", "Sandhya", "Upasna"]
+
+//length of Array
+console.log(sakti.length) //5
+
+//Array indexOf()
+console.log(sakti.indexOf("Neha"));
+console.log(sakti.indexOf("Mayyuri"));
+console.log(sakti.indexOf("Upasna"))
+
+
+// Create a `shoppingTasks` array. Add two items with `push`,
+// then remove the last one with `pop`.
+
+const shoppingTasks = ["Dress", "Heels", "Purse", "Makeup", "HairAccessories"]; //array of string
+ 
+//Add two items with `push`
+shoppingTasks.push("Nailpolish")
+console.log(shoppingTasks);
+
+shoppingTasks.push("Belt")
+console.log(shoppingTasks);
+
+//remove the last one with `pop`
+shoppingTasks.pop("Belt")
+console.log(shoppingTasks);
+
+// Create an array with three task objects (`id`, `title`, `status`). 
+// Log the title of the third task.
+
+const task = [
+    {id: 11,
+     title: "Home Work1",
+     status: "Comlete"
+    },
+    {id: 22,
+     title: "Home Work2",
+     status: "InComlete"
+    },
+    {id: 33,
+     title: "Home Work3",
+     status: "In Progress"
+    }   
+ ];
+ 
+ //Accessing elements in an array
+ console.log(task[2])
+
 // Write a comment explaining why `tasks[0]` is the first task, not the second.
+
+ //tasks[0] represents the first task because arrays use zero-based indexing.

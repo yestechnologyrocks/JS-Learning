@@ -10,13 +10,13 @@ const taskStatus = "In Progress";
 // Each detail is called a property. Read this example as: “task has an id, title, priority, and status.”
 
 // Object literal syntax
-const task = {
-  title: "Review the pull request and provide feedback",
-  priority: "High",
-  status: "In Progress",
-  key: "value",
-  "Detail Description": "This is a detailed description of the task.",
-};
+// const task = {
+//   title: "Review the pull request and provide feedback",
+//   priority: "High",
+//   status: "In Progress",
+//   key: "value",
+//   "Detail Description": "This is a detailed description of the task.",
+// };
 
 // Explaination of every part
 // Curly braces `{ }` start and end the object.
@@ -50,12 +50,70 @@ console.log(tv.getTotalPrice(0.5)); // Calling the method to calculate total pri
 tv.size = "55 inches"; // Adding a new property to the object
 console.log(tv);
 
-// Ask the student to create an `employee` object with `id`, `name`, `role`, and `isActive`. Then log the name and role, change `isActive` to false, and add `city`.
+// Ask the student to create an `employee` object with `id`, `name`, `role`, and `isActive`. 
+// Then log the name and role, change `isActive` to false, and add `city`.
 
-// Student homework
-// Create a `project` object with `id`, `name`, `description`, and `isActive`. Log two properties.
+const employee = {
+  id: 101,
+  name: "Juhi Dey",
+  role: "Developer",
+  isActive: true
+};
+
+//Log name & role
+console.log("Name:", employee.name);
+console.log("Role:", employee.role);
+
+//Change isActive to false
+employee.isActive = false;
+
+//Add city property
+employee.city = "Nagpur";
+
+//Log updated object
+console.log(employee);
+
+// ******************** Student homework ******************************
+// Create a `project` object with `id`, `name`, `description`, and `isActive`. 
+// Log two properties.
+
+const project={
+    id: 8,
+    name: "omkar",
+    description: "Software Developer",
+    isActive: "true"
+}
+console.log(project.id)
+console.log(project.description)
+
 // Create a `task` object, then change its status from TODO to IN_PROGRESS.
+const task={
+    title: "review the pull request and provide feedback",
+    priority: "high",
+    status: "todo",
+    key: "value",
+    "detail description": "This is a detailed description of the task"
+}
+
+//change its status from TODO to IN_PROGRESS.
+task.status= ["In Progress" ]
+console.log(task.status)
+
+
 // Create a variable named `propertyToShow` containing `name`. Use bracket notation to log that property from your project object.
+
+const propertyTOShow= {
+    name: "jay",   
+}
+
+console.log(propertyTOShow["name"]);
+
+
 // Write one sentence: When would you use an object instead of several separate variables?
-// Answer for the last question: You would use an object instead of several separate variables when you want to group related data together,
-// making it easier to understand.
+// Answer for the last question: You would use an object instead of several separate variables
+// when you want to group related data together,making it easier to understand.
+
+const studentName = "Sneha Kale";
+const studentId = 10;
+const studentClass = 12;
+const studentSubject = "Computer Science";

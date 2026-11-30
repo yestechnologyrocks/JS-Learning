@@ -3,9 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DOM Basics — Task List</title>
+    <title>Workhub Tasks</title>
+
     <style>
-      :root {
+      /* :root {
         font-family: Arial, sans-serif;
         color: #1f2937;
         background: #f7f8fa;
@@ -71,15 +72,105 @@
       .tip {
         font-size: 14px;
         color: #4b5563;
-      }
+      } */
+
+      /* for task-List */
+        /*body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        #task-list {
+            list-style: none;
+            padding: 0;
+            max-width: 300px;
+        }
+
+        #task-list li {
+            background-color: white;
+            margin-bottom: 10px;
+            padding: 12px;
+            border-left: 5px solid #4CAF50;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        #task-list li:hover {
+            background-color: #e8f5e9;
+            cursor: pointer;
+        }*/
+        /* for workhub tasks */
+         body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    form {
+      margin: 20px 0;
+    }
+
+    input {
+      padding: 8px;
+      width: 70%;
+    }
+
+    button {
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    #form-message {
+      margin-top: 10px;
+      color: red;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
     </style>
   </head>
   <body>
     <main>
-      <h1>DOM Basics: A Task List</h1>
-      <h2>Form</h2>
+      <!-- <ul id="task-list"></ul> -->
 
-      <p
+     <!-- <h1>Workhub Tasks</h1>
+     <h3>Task Count: <span id="task-count">0</span></h3>
+
+     <form id="task-form">
+      <input type="text" id="task-input" placeholder="Enter a task" />
+      <button type="submit">Add Task</button>
+     </form>
+     <div id="form-message"></div>
+     <ul id="task-list"></ul> -->
+
+<!-- ############## todo task ################# -->
+
+<button id="show-all">All</button>
+<button id="show-todo">TODO</button>
+
+<p>Visible Tasks: <span id="task-count">0</span></p>
+
+<ul id="task-list"></ul>
+
+       <!-- <h1>DOM Basics: A Task List</h1>  -->
+      <!-- <h2>Form</h2>
+       <p
         id="form-message"
         style="
           background: greenyellow;
@@ -87,21 +178,35 @@
           font-size: 25px;
           display: none;
         "
-      ></p>
+      ></p> 
       <p
         id="form-error-message"
         style="background: red; padding: 10px; font-size: 25px; display: none"
       ></p>
-      <form id="task-form" action="#" method="post">
+     <!-- <form id="task-form" action="#" method="post">
         <label for="name">Name:</label>
-        <input type="text" id="name" name="name" required />
+         <input type="text" id="name" name="name" required />
         <br /><br />
         <label for="email">Email:</label>
         <input type="email" id="email" name="email" required />
         <br /><br />
         <button type="submit">Submit</button>
-      </form>
-      <p id="loading" style="color: red; font-size: 30px; font-weight: bold">
+      </form>   -->
+      
+      <!-- ############### Homework 3,4 #################### -->
+
+ <!-- <form id="task-form" action="#" method="post">
+    <label for="task-input">Task:</label>
+    <input type="text" id="task-input" />
+    <button type="submit">Add Task</button>
+  </form> -->
+     
+<!-- Add this element for validation messages -->
+  <!-- <p id="form-message" role="status"></p> -->
+
+  <!-- <ul id="task-list"></ul> -->
+
+      <!-- <p id="loading" style="color: red; font-size: 30px; font-weight: bold">
         Loading...
       </p>
       <p class="note">
@@ -112,12 +217,12 @@
       <p>
         <strong>Tasks: <span id="task-count">3</span></strong>
       </p>
-      <ul id="task-list"></ul>
-
+      <ul id="task-list"></ul> -->
+<!-- 
       <div class="task-bar">
         <input id="task-input" type="text" placeholder="Write a task" />
         <button id="add-task">Add task</button>
-      </div>
+      </div> -->
       <!-- <p class="tip">Try: type a task and press Enter or click “Add task”.</p>
 
       <div class="code">
@@ -127,6 +232,7 @@
       </div> -->
     </main>
 
-    <script type="module" src="../day-9/app.js" defer></script>
+    <!-- <script type="module" src="../day-9/app.js" defer></script> -->
+    <script type="module" src="./day-8/homework.js"></script>
   </body>
 </html>

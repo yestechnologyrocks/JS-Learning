@@ -52,3 +52,37 @@ async function fetchData() {
 // Add a `renderTaskState()` function that logs one clear message for each state.
 // Make listTasks return `[]`; verify that the empty state is different from an error.
 // Make listTasks throw `new Error("Offline")`; show a friendly error message.
+
+
+function renderTaskState (state) {
+    if(state) {
+        taskState.Loading 
+        console.log("Loading Task List..");
+    } else if (taskState.Success) {
+        console.log("Success Task List");
+    } else if (taskState.Empty) {
+        console.log("Empty Task List");
+    } else (taskState.Error) 
+        console.log("Error");
+}
+
+async function fetchTasks() {
+    renderTaskState(taskState.Loading);
+    try {
+        const response = await fetch("/api/tasks");
+        if(!response.ok) {
+            throw new Error("Request failed");
+        }
+        const tasks = await response.json();
+        if (tasks.length === 0) {
+            renderTaskState(taskState.Empty);
+            return;
+        }
+        renderTaskState(taskState.Success);
+        console.log(tasks);
+    } catch (error) {
+        renderTaskState(taskState.Error)
+    }
+}
+
+fetchTasks();

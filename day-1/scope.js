@@ -17,7 +17,8 @@ console.log(appName); // works
 // increments the count variable by 1 each time it is called.
 // The count variable is defined in the parent function createCounter()
 // and is accessible to the child function returned by createCounter().
-// This allows the child function to maintain its own state and keep track of the number of times it has been called.
+// This allows the child function to maintain its own state and keep 
+// track of the number of times it has been called.
 function createCounter() {
   // parent
   let count = 0;

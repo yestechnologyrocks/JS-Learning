@@ -5,13 +5,47 @@
 // import { loadTasks } from "../day-6/pathsInFetch.js";
 // import { add, subtract } from "./utils.js";
 // import { formManagement } from "../day-8/form.js";
-
-// import {initializeTasks} from "../day-8/form.js";
-import { renderTasks } from "../day-8/homework.js";
-renderTasks();
-// initializeTasks();
-
-
-
 // formManagement();
+// import {initializeTasks} from "../day-8/form.js";
+// initializeTasks();
+// import { renderTasks } from "../day-8/homework.js";
+// renderTasks();
+
+import { getTasks,addTask } from "./taskAPI.js";
+import { renderTasks,updateTaskCount } from "./taskView.js";
+
+const form = document.getElementById("task-form");
+const input = document.getElementById("task-input");
+
+const taskList = document.getElementById("task-list");
+const taskCount = document.getElementById("task-count");
+const formMessage = document.getElementById("form-message");
+
+function renderBoard() {
+    const tasks = getTasks();
+
+    renderTasks(taskList, tasks);
+    updateTaskCount(taskCount, tasks.length);
+}
+
+renderBoard();
+
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const title = input.ariaValueMax.trim();
+
+  if (title ==="") {
+    formMessage.textContent = "Task title is required.";
+    return;
+  }
+
+  addTask(title);
+
+  formMessage.textContent = "Task added successfully.";
+  input.value = "";
+
+  renderBoard();
+})
+
 // loadTasks();

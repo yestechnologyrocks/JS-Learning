@@ -13,3 +13,7 @@
 
 // Student homework
 // Write a short explanation of why each file exists.
+
+// taskApi.js -> stores and updates task data.
+// taskView.js -> updates the DOM.
+// app.js -> handles events and connects data with the UI.

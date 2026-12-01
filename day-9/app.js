@@ -11,8 +11,8 @@
 // import { renderTasks } from "../day-8/homework.js";
 // renderTasks();
 
-import { getTasks,addTask } from "./taskAPI.js";
-import { renderTasks,updateTaskCount } from "./taskView.js";
+import { getTasks, addTask } from "./taskAPI.js";
+import { renderTasks, updateTaskCount } from "./taskView.js";
 
 const form = document.getElementById("task-form");
 const input = document.getElementById("task-input");
@@ -20,22 +20,23 @@ const input = document.getElementById("task-input");
 const taskList = document.getElementById("task-list");
 const taskCount = document.getElementById("task-count");
 const formMessage = document.getElementById("form-message");
+import { handleButtonClick } from "../day-8/eventBubbling.js";
 
 function renderBoard() {
-    const tasks = getTasks();
+  const tasks = getTasks();
 
-    renderTasks(taskList, tasks);
-    updateTaskCount(taskCount, tasks.length);
+  renderTasks(taskList, tasks);
+  updateTaskCount(taskCount, tasks.length);
 }
 
 renderBoard();
 
 form.addEventListener("submit", (event) => {
-    event.preventDefault();
+  event.preventDefault();
 
-    const title = input.ariaValueMax.trim();
+  const title = input.ariaValueMax.trim();
 
-  if (title ==="") {
+  if (title === "") {
     formMessage.textContent = "Task title is required.";
     return;
   }
@@ -46,6 +47,8 @@ form.addEventListener("submit", (event) => {
   input.value = "";
 
   renderBoard();
-})
+});
 
 // loadTasks();
+
+handleButtonClick();

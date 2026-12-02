@@ -12,8 +12,8 @@
 // renderTasks();
 
 import { getTasks, addTask } from "./taskAPI.js";
-import { renderTasks, updateTaskCount } from "./taskView.js";
-
+import { updateTaskCount } from "./taskView.js";
+ import { renderTasks } from "../day-8/eventBubbling.js";
 const form = document.getElementById("task-form");
 const input = document.getElementById("task-input");
 
@@ -34,7 +34,7 @@ renderBoard();
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const title = input.ariaValueMax.trim();
+  const title = input.value.trim();
 
   if (title === "") {
     formMessage.textContent = "Task title is required.";
@@ -52,3 +52,4 @@ form.addEventListener("submit", (event) => {
 // loadTasks();
 
 handleButtonClick();
+renderTasks();

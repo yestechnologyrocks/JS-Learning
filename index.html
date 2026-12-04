@@ -23,7 +23,7 @@
       }
 
       input {
-        padding: 8px;
+        padding: 10px;
         width: 70%;
       }
 
@@ -42,8 +42,45 @@
       }
 
       li {
-        margin-bottom: 8px;
+        margin: 10px 0;
+        padding: 10px;
       }
+.complete-btn {
+  background-color: #198754;
+  color: white;
+   border: none;
+  padding: 6px 12px;
+  margin-left: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.undo-btn {
+  background-color: #ffc107;
+  color: black;
+  border: none;
+  padding: 6px 12px;
+  margin-left: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.danger-btn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  margin-left: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.danger-btn:hover {
+  background-color: #c82333;
+}
+
+.danger-btn:active {
+  background-color: #a71d2a;
+}
     </style>
   </head>
   <body>
@@ -61,7 +98,7 @@
         </div>
       </div>
       <h1>Workhub Tasks</h1>
-      <p>Total Tasks: <span id="task-count">0</span></p>
+      <!-- <p>Total Tasks: <span id="task-count">0</span></p> -->
 
       <form id="task-form">
         <input id="task-input" type="text" placeholder="Enter task" />

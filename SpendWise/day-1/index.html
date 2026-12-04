@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpendWise</title>
+    <!-- <link rel="stylesheet" href="style.css" /> -->
+  </head>
+  <body>
+    <header>
+      <h1>SpendWise</h1>
+      <button id="theme-toggle">Dark mode</button>
+    </header>
+
+    <main>
+      <section class="summary">
+        <div class="card">
+          <p>Total spent</p>
+          <h2 id="total">₹0</h2>
+        </div>
+        <div class="card">
+          <p>This month</p>
+          <h2 id="month-total">₹0</h2>
+        </div>
+        <div class="card">
+          <p>Top category</p>
+          <h2 id="top-category">-</h2>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h3>Add expense</h3>
+        <form id="expense-form">
+          <input type="text" id="title" placeholder="e.g. Lunch" />
+          <input type="number" id="amount" placeholder="Amount" />
+          <select id="category">
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Bills</option>
+            <option>Shopping</option>
+            <option>Other</option>
+          </select>
+          <input type="date" id="date" />
+          <button type="submit">Add</button>
+          <p id="error" class="error"></p>
+        </form>
+      </section>
+
+      <section class="list-section">
+        <div class="list-controls">
+          <input type="text" id="search" placeholder="Search..." />
+          <select id="filter">
+            <option>All</option>
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Bills</option>
+            <option>Shopping</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Sr. No.</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="expense-list">
+            <tr>
+              <td>1</td>
+              <td>Lunch</td>
+              <td>Food</td>
+              <td>₹200</td>
+              <td>2024-06-01</td>
+              <td>
+                <button class="edit-btn">Edit</button>
+                <button class="delete-btn">Delete</button>
+              </td>
+            </tr>
+            <!-- Expenses will be dynamically added here -->
+          </tbody>
+        </table>
+      </section>
+
+      <section id="breakdown"></section>
+    </main>
+
+    <!-- <script src="script.js"></script> -->
+  </body>
+</html>

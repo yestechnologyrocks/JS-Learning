@@ -5,7 +5,7 @@ Checklist
 ☐ Select the form, inputs and list with querySelector
 ☐ Listen for submit and call preventDefault()
 ☐ Build an expense object from the input values
-☐ Create an <li> with createElement showing title, category, date and amount
+☐ Create an <td> with createElement showing title, category, date and amount
 ☐ Append it to #expense-list
 ☐ Clear the form after adding (form.reset())
 ☐ Remove the dummy items from Day 1

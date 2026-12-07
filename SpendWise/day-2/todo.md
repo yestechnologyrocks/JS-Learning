@@ -10,3 +10,8 @@ Checklist
 ☐ Clear the form after adding (form.reset())
 ☐ Remove the dummy items from Day 1
 ☐ Push to GitHub
+
+<!-- Guide -->
+
+1. Validations are required for all the fields
+2.

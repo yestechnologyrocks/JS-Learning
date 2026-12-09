@@ -1,3 +1,4 @@
+import { formatINRCompact } from "../utils/currency.js";
 // Select elements
 const form = document.querySelector("#expense-form");
 
@@ -12,7 +13,7 @@ const expenseList = document.querySelector("#expense-list");
 
 const totalDisplay = document.querySelector("#total");
 const monthTotalDisplay = document.querySelector("#month-total");
-const topCategoryDisplay = document.querySelector("#top-category")
+const topCategoryDisplay = document.querySelector("#top-category");
 
 const searchInput = document.querySelector("#search");
 const categoryFilter = document.querySelector("#category-filter");
@@ -31,122 +32,95 @@ let hasTriedToSubmit = false;
 //Save and Load expenses
 //Save expenses
 function saveExpenses() {
-
-    localStorage.setItem("expenses", JSON.stringify(expenses));
-
+  localStorage.setItem("expenses", JSON.stringify(expenses));
 }
 
 //Load expenses
 function loadExpenses() {
+  const savedExpenses = localStorage.getItem("expenses");
 
-    const savedExpenses = localStorage.getItem("expenses");
-
-    if (savedExpenses) {
-        try {
-            const data = JSON.parse(savedExpenses);
-            expenses = Array.isArray(data) ? data : [];
-        } catch (error) {
-            console.log("Error loading expenses:", error);
-            expenses = [];
-        }
-
+  if (savedExpenses) {
+    try {
+      const data = JSON.parse(savedExpenses);
+      expenses = Array.isArray(data) ? data : [];
+    } catch (error) {
+      console.log("Error loading expenses:", error);
+      expenses = [];
     }
-
+  }
 }
 
-//Format currency
-function formatCurrency(amount) {
-
-    return new Intl.NumberFormat("en-IN", {
-        style: "currency",
-        currency: "INR"
-    }).format(amount);
-}
+// //Format currency
+// function formatCurrency(amount) {
+//   return new Intl.NumberFormat("en-IN", {
+//     style: "currency",
+//     currency: "INR",
+//   }).format(amount);
+// }
 
 // Format Date
 function formatDate(date) {
+  const parts = date.split("-");
 
-    const parts = date.split("-");
+  const year = Number(parts[0]);
+  const month = Number(parts[1]);
+  const day = Number(parts[2]);
 
-    const year = Number(parts[0]);
-    const month = Number(parts[1]);
-    const day = Number(parts[2]);
-
-    return new Date(year, month - 1, day).toLocaleDateString("en-IN");
+  return new Date(year, month - 1, day).toLocaleDateString("en-IN");
 }
 
 // Check form validation
 function validateForm() {
+  const title = titleInput.value.trim();
 
-    const title = titleInput.value.trim();
+  const amount = Number(amountInput.value);
 
-    const amount = Number(amountInput.value);
+  const date = dateInput.value;
 
-    const date = dateInput.value;
+  if (title === "") {
+    return "Title cannot be empty.";
+  }
 
+  if (
+    amountInput.value.trim() === "" ||
+    !Number.isFinite(amount) ||
+    amount <= 0
+  ) {
+    return "Amount must be greater than 0.";
+  }
 
-    if (title === "") {
+  if (date === "") {
+    return "Please select a date.";
+  }
 
-        return "Title cannot be empty.";
-
-    }
-
-    if (
-        amountInput.value.trim() === "" ||
-        !Number.isFinite(amount) ||
-        amount <= 0
-    ) {
-
-        return "Amount must be greater than 0.";
-
-    }
-
-    if (date === "") {
-
-        return "Please select a date.";
-
-    }
-
-    return "";
-
+  return "";
 }
 
 // Show error
 function showError(message) {
+  errorMessage.textContent = message;
 
-    errorMessage.textContent = message;
-
-    errorMessage.style.color = "red";
-
+  errorMessage.style.color = "red";
 }
 
 // Clear error
 function clearError() {
-
-    errorMessage.textContent = "";
-
+  errorMessage.textContent = "";
 }
 
 function checkForm() {
+  if (!hasTriedToSubmit) {
+    return;
+  }
 
-    if (!hasTriedToSubmit) {
-        return;
-    }
+  const error = validateForm();
 
-    const error = validateForm();
-
-    if (error !== "") {
-
-        showError(error);
-
-    } else {
-
-        clearError();
-
-    }
-
+  if (error !== "") {
+    showError(error);
+  } else {
+    clearError();
+  }
 }
-
 
 // Check title while typing
 titleInput.addEventListener("input", checkForm);
@@ -159,318 +133,265 @@ dateInput.addEventListener("change", checkForm);
 
 // Form submit event
 form.addEventListener("submit", function (event) {
+  event.preventDefault();
 
-    event.preventDefault();
+  hasTriedToSubmit = true;
 
-    hasTriedToSubmit = true;
+  // Check validation
+  const error = validateForm();
 
-    // Check validation
-    const error = validateForm();
+  if (error !== "") {
+    showError(error);
 
-    if (error !== "") {
+    return;
+  }
 
-        showError(error);
+  // Create expense object
+  const expense = {
+    id: editingId !== null ? editingId : Date.now(),
 
-        return;
+    title: titleInput.value.trim(),
 
+    amount: Number(amountInput.value),
+
+    category: categoryInput.value,
+
+    date: dateInput.value,
+  };
+
+  // Check whether editing or adding
+  if (editingId !== null) {
+    // Update existing expense
+    for (let i = 0; i < expenses.length; i++) {
+      if (expenses[i].id === editingId) {
+        expenses[i] = expense;
+
+        break;
+      }
     }
 
-    // Create expense object
-    const expense = {
+    editingId = null;
+  } else {
+    // Add new expense
+    expenses.push(expense);
+  }
 
-        id: editingId !== null ? editingId : Date.now(),
+  // Save expenses
+  saveExpenses();
 
-        title: titleInput.value.trim(),
+  // Clear form
+  clearForm();
 
-        amount: Number(amountInput.value),
-
-        category: categoryInput.value,
-
-        date: dateInput.value
-
-    };
-
-
-    // Check whether editing or adding
-    if (editingId !== null) {
-
-        // Update existing expense
-        for (let i = 0; i < expenses.length; i++) {
-
-            if (expenses[i].id === editingId) {
-
-                expenses[i] = expense;
-
-                break;
-
-            }
-
-        }
-
-        editingId = null;
-
-    } else {
-
-        // Add new expense
-        expenses.push(expense);
-
-    }
-
-
-    // Save expenses
-    saveExpenses();
-
-    // Clear form
-    clearForm();
-
-    // Display expenses
-    render();
-
+  // Display expenses
+  render();
 });
 
 function clearForm() {
-    form.reset();
-    titleInput.value = "";
+  form.reset();
+  titleInput.value = "";
 
-    amountInput.value = "";
+  amountInput.value = "";
 
-    categoryInput.value = "";
+  categoryInput.value = "";
 
-    dateInput.value = "";
+  dateInput.value = "";
 
-    editingId = null;
+  editingId = null;
 
-    hasTriedToSubmit = false;
+  hasTriedToSubmit = false;
 
-    submitButton.textContent = "Add";
+  submitButton.textContent = "Add";
 
-    clearError();
-
+  clearError();
 }
-
 
 // Display all expenses from the array
 function render() {
+  // Clear old table data
+  expenseList.innerHTML = "";
 
-    // Clear old table data
-    expenseList.innerHTML = "";
+  // Get search value
+  const searchValue = searchInput.value.toLowerCase().trim();
 
-    // Get search value
-    const searchValue = searchInput.value.toLowerCase().trim();
+  //Get selected category
+  const selectedCategory = categoryFilter.value;
 
-    //Get selected category
-    const selectedCategory = categoryFilter.value;
+  //Filter expenses
+  const filteredExpenses = expenses.filter(function (expense) {
+    //Check title
+    const matchesSearch = expense.title.toLowerCase().includes(searchValue);
 
-    //Filter expenses
-    const filteredExpenses = expenses.filter(function (expense) {
+    // Check category
+    const matchesCategory =
+      selectedCategory === "all" || expense.category === selectedCategory;
 
-        //Check title
-        const matchesSearch = expense.title
-            .toLowerCase()
-            .includes(searchValue);
+    return matchesSearch && matchesCategory;
+  });
+  //Display filtered expenses
+  filteredExpenses.forEach((expense, index) => {
+    const row = document.createElement("tr");
 
-        // Check category
-        const matchesCategory = selectedCategory === "all" ||
-            expense.category === selectedCategory;
+    // Serial number
+    const serialCell = document.createElement("td");
+    serialCell.textContent = index + 1;
 
-        return matchesSearch && matchesCategory;
-    });
-    //Display filtered expenses
-    filteredExpenses.forEach((expense, index) => {
-        const row = document.createElement("tr");
+    // Title
+    const titleCell = document.createElement("td");
+    titleCell.textContent = expense.title;
 
-        // Serial number
-        const serialCell = document.createElement("td");
-        serialCell.textContent = index + 1;
+    // Category
+    const categoryCell = document.createElement("td");
+    categoryCell.textContent = expense.category;
 
-        // Title
-        const titleCell = document.createElement("td");
-        titleCell.textContent = expense.title;
+    // Date
+    const dateCell = document.createElement("td");
+    dateCell.textContent = formatDate(expense.date);
 
-        // Category
-        const categoryCell = document.createElement("td");
-        categoryCell.textContent = expense.category;
+    // Amount
+    const amountCell = document.createElement("td");
+    amountCell.textContent = formatINRCompact(expense.amount);
 
-        // Date
-        const dateCell = document.createElement("td");
-        dateCell.textContent = formatDate(expense.date);
+    // Action buttons
+    const actionCell = document.createElement("td");
 
-        // Amount
-        const amountCell = document.createElement("td");
-        amountCell.textContent = formatCurrency(expense.amount);
+    // Edit button
+    const editBtn = document.createElement("button");
+    editBtn.textContent = "Edit";
+    editBtn.classList.add("edit-btn");
 
-        // Action buttons
-        const actionCell = document.createElement("td");
+    editBtn.addEventListener("click", function () {
+      titleInput.value = expense.title;
+      amountInput.value = expense.amount;
+      categoryInput.value = expense.category;
+      dateInput.value = expense.date;
 
+      editingId = expense.id;
 
-        // Edit button
-        const editBtn = document.createElement("button");
-        editBtn.textContent = "Edit";
-        editBtn.classList.add("edit-btn");
+      submitButton.textContent = "Update Expense";
 
-        editBtn.addEventListener("click", function () {
-
-            titleInput.value = expense.title;
-            amountInput.value = expense.amount;
-            categoryInput.value = expense.category;
-            dateInput.value = expense.date;
-
-            editingId = expense.id;
-
-            submitButton.textContent = "Update Expense";
-
-            clearError();
-
-        });
-
-        // Delete button
-        const deleteBtn = document.createElement("button");
-        deleteBtn.textContent = "Delete";
-        deleteBtn.classList.add("delete-btn");
-
-        deleteBtn.addEventListener("click", function () {
-            deleteExpense(expense.id);
-        });
-
-        // Append buttons
-        actionCell.append(editBtn, deleteBtn);
-
-        // // Append all cells to row
-        row.append(serialCell,
-            titleCell,
-            categoryCell,
-            amountCell,
-            dateCell,
-            actionCell
-        );
-
-        expenseList.appendChild(row);
-
+      clearError();
     });
 
-    // Update summary cards
-    updateSummary();
+    // Delete button
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.classList.add("delete-btn");
 
+    deleteBtn.addEventListener("click", function () {
+      deleteExpense(expense.id);
+    });
+
+    // Append buttons
+    actionCell.append(editBtn, deleteBtn);
+
+    // // Append all cells to row
+    row.append(
+      serialCell,
+      titleCell,
+      categoryCell,
+      amountCell,
+      dateCell,
+      actionCell
+    );
+
+    expenseList.appendChild(row);
+  });
+
+  // Update summary cards
+  updateSummary();
 }
 
 // Add search Event
 searchInput.addEventListener("input", function () {
-
-    render();
-
+  render();
 });
 
 // Add category filter Event
 categoryFilter.addEventListener("change", function () {
-    //change event runs when the user selects a different category.
-    render();
-
+  //change event runs when the user selects a different category.
+  render();
 });
 
-//Delete expense 
+//Delete expense
 function deleteExpense(id) {
+  expenses = expenses.filter(function (expense) {
+    return expense.id !== id;
+  });
 
-    expenses = expenses.filter(function (expense) {
-        return expense.id !== id;
-    });
+  // Exit edit mode if the edited expense is deleted
+  if (editingId === id) {
+    clearForm();
+  }
 
-    // Exit edit mode if the edited expense is deleted
-    if (editingId === id) {
+  // Save updated expenses
+  saveExpenses();
 
-        clearForm();
-
-    }
-
-    // Save updated expenses
-    saveExpenses();
-
-    render();
+  render();
 }
-
 
 // Update Summary
 function updateSummary() {
+  // total spent
+  const totalSpent = expenses.reduce(function (sum, expense) {
+    return sum + expense.amount;
+  }, 0);
 
-    // total spent
-    const totalSpent = expenses.reduce(function (sum, expense) {
-        return sum + expense.amount;
-    }, 0);
+  totalDisplay.textContent = formatINRCompact(totalSpent);
 
-    totalDisplay.textContent = formatCurrency(totalSpent);
+  // Calculate this month total
+  const today = new Date();
 
+  const currentMonth = today.getMonth() + 1;
+  const currentYear = today.getFullYear();
 
-    // Calculate this month total
-    const today = new Date();
+  // Filter current month expenses
+  const monthlyExpenses = expenses.filter(function (expense) {
+    const expenseDate = expense.date.split("-");
 
-    const currentMonth = today.getMonth() + 1;
-    const currentYear = today.getFullYear();
+    const year = Number(expenseDate[0]);
+    const month = Number(expenseDate[1]);
 
-    // Filter current month expenses
-    const monthlyExpenses = expenses.filter(function (expense) {
+    return year === currentYear && month === currentMonth;
+  });
 
-        const expenseDate = expense.date.split("-");
+  // Calculate monthly total
+  const monthTotal = monthlyExpenses.reduce(function (sum, expense) {
+    return sum + expense.amount;
+  }, 0);
 
-        const year = Number(expenseDate[0]);
-        const month = Number(expenseDate[1]);
+  monthTotalDisplay.textContent = formatINRCompact(monthTotal);
 
-        return year === currentYear && month === currentMonth;
+  // Calculate category totals
+  const categoryTotals = {};
 
-    });
+  expenses.forEach(function (expense) {
+    const category = expense.category;
 
-    // Calculate monthly total
-    const monthTotal = monthlyExpenses.reduce(function (sum, expense) {
-
-        return sum + expense.amount;
-
-    }, 0);
-
-    monthTotalDisplay.textContent = formatCurrency(monthTotal);
-
-    // Calculate category totals
-    const categoryTotals = {};
-
-    expenses.forEach(function (expense) {
-
-        const category = expense.category;
-
-        if (categoryTotals[category]) {
-
-            categoryTotals[category] += expense.amount;
-
-        } else {
-
-            categoryTotals[category] = expense.amount;
-
-        }
-
-    });
-
-    // Find top category
-    let topCategory = "-";
-    let highestAmount = 0;
-
-    for (let category in categoryTotals) {
-
-        if (categoryTotals[category] > highestAmount) {
-
-            highestAmount = categoryTotals[category];
-
-            topCategory = category;
-
-        }
-
-    }
-
-    if (topCategory !== "-") {
-
-        topCategoryDisplay.textContent =
-            topCategory + " (" + formatCurrency(highestAmount) + ")";
-
+    if (categoryTotals[category]) {
+      categoryTotals[category] += expense.amount;
     } else {
-
-        topCategoryDisplay.textContent = "-";
-
+      categoryTotals[category] = expense.amount;
     }
+  });
+
+  // Find top category
+  let topCategory = "-";
+  let highestAmount = 0;
+
+  for (let category in categoryTotals) {
+    if (categoryTotals[category] > highestAmount) {
+      highestAmount = categoryTotals[category];
+
+      topCategory = category;
+    }
+  }
+
+  if (topCategory !== "-") {
+    topCategoryDisplay.textContent =
+      topCategory + " (" + formatINRCompact(highestAmount) + ")";
+  } else {
+    topCategoryDisplay.textContent = "-";
+  }
 }
 
 loadExpenses();

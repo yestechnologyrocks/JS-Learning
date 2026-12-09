@@ -30,15 +30,15 @@
 
       <section class="form-section">
         <h3>Add expense</h3>
-        <form id="expense-form">
+        <form id="expense-form" novalidate>
           <input type="text" id="title" placeholder="e.g. Lunch" />
           <input type="number" id="amount" placeholder="Amount" />
           <select id="category">
+            <option>Select Category</option>
             <option>Food</option>
             <option>Travel</option>
             <option>Bills</option>
             <option>Shopping</option>
-            <option>Other</option>
           </select>
           <input type="date" id="date" />
           <button type="submit">Add</button>
@@ -49,13 +49,12 @@
       <section class="list-section">
         <div class="list-controls">
           <input type="text" id="search" placeholder="Search..." />
-          <select id="filter">
-            <option>All</option>
-            <option>Food</option>
-            <option>Travel</option>
-            <option>Bills</option>
-            <option>Shopping</option>
-            <option>Other</option>
+          <select id="category-filter">
+            <option value = "all">All Categories</option>
+            <option value = "Food">Food</option>
+            <option value = "Travel">Travel</option>
+            <option value = "Bills">Bills</option>
+            <option value = "Shopping">Shopping</option>
           </select>
         </div>
         <div id="dummy-list"></div>

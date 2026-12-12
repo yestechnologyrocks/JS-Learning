@@ -1,6 +1,5 @@
-import { formatINRCompact } from "../utils/currency.js";
-
-// SELECT HTML ELEMENTS
+import { formatINRCompact } from "./utils/currency.js";
+// Select elements
 const form = document.querySelector("#expense-form");
 
 const titleInput = document.querySelector("#title");

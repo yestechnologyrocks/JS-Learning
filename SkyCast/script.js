@@ -1,5 +1,4 @@
 // Select html elements
-console.log("SkyCast JavaScript connected!");
 const form = document.querySelector("#search-form");
 
 const searchInput = document.querySelector("#city-input");
@@ -14,12 +13,13 @@ const status = document.querySelector("#status");
 const condition = document.querySelector("#condition");
 
 const icon = document.querySelector("#icon");
+const forecast = document.querySelector("#forecast");
 
 
+//Get city cooredinates
 async function getCoordinates(city) {
   const url = `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1`;
 
-  try {
     const response = await fetch(url);
 
     if (!response.ok) {
@@ -27,18 +27,12 @@ async function getCoordinates(city) {
     }
     const data = await response.json();
 
-    // console.log(data);
-
     if (!data.results || data.results.length === 0) {
-      throw new Error("City not found.");
+      return null;
     }
 
     return data.results[0]; // { name, country, latitude, longitude }
-  } catch (error) {
-    console.log(error.message);
-    return null;
   }
-}
 
 //Get weather data from Open-Meteo API
 
@@ -48,67 +42,26 @@ async function getWeather(lat, lon) {
     "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code" +
     "&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto";
 
-    try {
     const response = await fetch(url);
 
     if (!response.ok) {
       throw new Error("Unable to fetch weather data.");
     }
 
-    const data = await response.json();
+    return await response.json();
 
-    console.log("Weather data:", data);
-
-    return data;
-
-  } catch (error) {
-    console.log(error.message);
-  }
 }
 
-function getWeatherIcon(code) {
+function describe(code) {
 
-    if (code === 0) {
-        return "☀️";
-    }
-
-    if (code === 1) {
-        return "🌤️";
-    }
-
-    if (code === 2) {
-        return "⛅";
-    }
-
-    if (code === 3) {
-        return "☁️";
-    }
-
-    if ([45, 48].includes(code)) {
-        return "🌫️";
-    }
-
-    if ([51, 53, 55].includes(code)) {
-        return "🌦️";
-    }
-
-    if ([61, 63, 65].includes(code)) {
-        return "🌧️";
-    }
-
-    if ([71, 73, 75, 77].includes(code)) {
-        return "❄️";
-    }
-
-    if ([80, 81, 82].includes(code)) {
-        return "🌦️";
-    }
-
-    if ([95, 96, 99].includes(code)) {
-        return "⛈️";
-    }
-
-    return "🌡️";
+if (code === 0) return { text: 'Clear sky', icon: '☀️' };
+if (code <= 3) return { text: 'Partly cloudy', icon: '⛅' };
+if (code <= 48) return { text: 'Fog', icon: '🌫️' };
+if (code <= 67) return { text: 'Rain', icon: '🌧️' };
+if (code <= 77) return { text: 'Snow', icon: '❄️' };
+if (code <= 82) return { text: 'Showers', icon: '🌦️' };
+return { text: 'Thunderstorm', icon: '⛈️' };
+   
 }
 
 // Function to update the weather information on the page
@@ -119,17 +72,17 @@ cityName.textContent = `${city.name}, ${city.country}`;
   temperature.textContent =
     `${Math.round(weather.current.temperature_2m)}°C`;
 
-   wetherIcontextContent = 
-       getWeatherIcon(weather.current.weather_code);
+  const weatherInfo = describe(weather.current.weather_code);
+  
+    icon.textContent = weatherInfo.icon;
+
+   condition.textContent = weatherInfo.text;
 
   humidity.textContent =
     `${weather.current.relative_humidity_2m}%`;
 
   wind.textContent =
-    `${weather.current.wind_speed_10m} km/h`;
-
-    condition.textContent =
-    getWeatherCondition(weather.current.weather_code);
+    `${weather.current.wind_speed_10m} km/h`;   
 
 }
 
@@ -138,31 +91,80 @@ form.addEventListener('submit', async (event) => {
 event.preventDefault();
 
 const city = searchInput.value.trim();
+
+//Ignore empty input
 if (!city) {
-    status.textContent = "Please enter a city name";
     return;
 }
-status.textContent = "Searching...";
+
+try {
+status.textContent = "Loading...";
 
 const place = await getCoordinates(city);
+
 if (!place) {
     status.textContent = "City not found";
     return;
 }
 const weather = await getWeather(
-    place.latitude, place.longitude);
-    
-if (!weather) {
-    status.textContent = "Unable to get weather information";
-    return;
-}
+    place.latitude,
+    place.longitude
+);
 
-console.log(weather); // explore it first!
+//Display current weather
+ showCurrent(place, weather);
 
-TODO: showCurrent(place, weather);
+//Display 5-day forecast
+ showForecast(weather.daily);
 
+// Clear status message
 status.textContent = "";
 
     // Clear input after successful search
      searchInput.value = "";
+
+}catch (error) {
+    console.error(error);
+    status.textContent = "Somthing went wrong. Please try again.";
+}
 });
+
+function showForecast(daily) {
+    forecast.innerHTML = ""; // Clear previous forecast
+
+// Loop through the next 5 days of forecast data
+    for (let i = 0; i < 5; i++) {
+
+        //Gets the day name.
+        const date = new Date(daily.time[i] + "T00:00:00");
+
+        const dayName = date.toLocaleDateString("en-US", { 
+            weekday: "short" 
+        });
+
+        // Gets the weather icon and description.
+        const weatherInfo = describe(daily.weather_code[i]);
+
+        // Gets maximum and minimum temperatures.
+        const maxTemp = Math.round(daily.temperature_2m_max[i]);
+        const minTemp = Math.round(daily.temperature_2m_min[i]);
+
+        // Creates a forecast card.
+        const card = document.createElement("div");
+        card.classList.add("forecast-card");
+
+        card.innerHTML = `
+            <h3>${dayName}</h3>
+            <div class="forecast-icon">${weatherInfo.icon}</div>
+            <p>${weatherInfo.text}</p>
+
+            <div class= "forecast-temp">
+             <strong>${maxTemp}°C</strong> 
+             <p >${minTemp}°C</p>
+            </div>
+        `;
+
+        //Appneds the card to the forecast section.
+        forecast.appendChild(card);
+    }
+}

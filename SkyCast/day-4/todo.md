@@ -1,28 +1,25 @@
-Day 4: Real-world features (storage, filter, validation)
-Goal: the app remembers data after refresh, lets users search and filter, and rejects bad input.
-
-
-
-// Save and load
-function save() {
-  localStorage.setItem('expenses', JSON.stringify(expenses));
+Day 4: Real-world features (history, units, location)
+Goal: the app remembers recent searches, switches between °C and °F, and can use the user's current location.
+// Recent searches (keep the last 5, no duplicates)
+let recent = JSON.parse(localStorage.getItem('recent')) || [];
+function addRecent(city) {
+recent = [city, ...recent.filter(c => c !== city)].slice(0, 5);
+localStorage.setItem('recent', JSON.stringify(recent));
 }
-expenses = JSON.parse(localStorage.getItem('expenses')) || [];
 
-// Filter + search inside render()
-const term = searchInput.value.toLowerCase();
-const cat = filterSelect.value;
-const visible = expenses.filter(exp =>
-  (cat === 'All' || exp.category === cat) &&
-  exp.title.toLowerCase().includes(term)
+// °C to °F
+const toF = c => Math.round(c \* 9 / 5 + 32);
+
+// Current location
+navigator.geolocation.getCurrentPosition(
+pos => loadWeather(pos.coords.latitude, pos.coords.longitude, 'Your location'),
+() => status.textContent = 'Location permission denied'
 );
-
 Checklist
-☐ Call save() after every add and delete
-☐ Load saved expenses when the page opens
-☐ Category dropdown filters the list (change event)
-☐ Search box filters by title as you type (input event)
-☐ Validation: title cannot be empty, amount must be more than 0, date is required
-☐ Show the error in #error in red and clear it once input is valid
-☐ Totals still reflect all expenses, not just the filtered ones
+☐ Save the last 5 searched cities and show them as clickable chips under the search bar
+☐ Clicking a chip loads that city's weather
+☐ Unit toggle switches all temperatures between °C and °F without calling the API again
+☐ Remember the chosen unit in localStorage
+☐ "My location" button uses navigator.geolocation
+☐ On page load, show the last searched city automatically
 ☐ Push to GitHub

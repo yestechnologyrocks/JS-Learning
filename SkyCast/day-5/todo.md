@@ -1,8 +1,22 @@
 Day 5: Polish and deploy
-Goal: a live, mobile-friendly app with a link anyone can open.
+Goal: a live, mobile-friendly app whose look changes with the weather.
+// Background follows the weather
+document.body.className = ''; // reset
+if (code === 0) document.body.classList.add('sunny');
+else if (code <= 48) document.body.classList.add('cloudy');
+else if (code <= 82) document.body.classList.add('rainy');
+else document.body.classList.add('stormy');
 
-1. Responsive layout. Check the local website in dfferent devices in chorme like Iphone 16, Galaxy, etc
-2. When you click on Dark mode toggle using a .dark class that swaps the CSS variables
-3. Empty state message when there are no expenses ("No expenses yet")
-4. Write a short README.md: what the app does, features, screenshot, live link
-5. Deploy to github page: Discuss with Kapil
+body { transition: background 0.6s ease; }
+body.sunny { background: linear-gradient(135deg, #f9d423, #ff4e50); }
+body.cloudy { background: linear-gradient(135deg, #bdc3c7, #2c3e50); }
+body.rainy { background: linear-gradient(135deg, #4b79a1, #283e51); }
+body.stormy { background: linear-gradient(135deg, #232526, #414345); }
+Checklist
+☐ Background gradient changes with the current weather, with a smooth transition
+☐ Show the date and time of the last update
+☐ Responsive: forecast cards wrap or scroll sideways on screens under 600px
+☐ Press Enter to search, and keyboard focus is visible on buttons
+☐ Write a README.md: features, screenshot, live link, and credit to Open-Meteo
+☐ Deploy on GitHub Pages or Netlify
+☐ Test the live link on a phone, including "My location"

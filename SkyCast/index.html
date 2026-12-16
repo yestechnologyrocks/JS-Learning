@@ -15,7 +15,7 @@
 
       <form id="search-form">
         <input type="text" id="city-input" placeholder="Search a city..." />
-        <button type="submit">Search</button>
+        <button type="submit" id="search-button">Search</button>
         <button type="button" id="location-btn">📍 My location</button>
       </form>
       <div id="recent"></div>
@@ -23,13 +23,13 @@
       <p id="status"></p>
 
       <section id="current" class="card">
-        <h2 id="city-name">Delhi</h2>
-        <div id="icon">☀️</div>
-        <p id="temp" class="temp">24°</p>
-        <p id="condition">Clear sky</p>
+        <h2 id="city-name">City Name</h2>
+        <div id="icon"> </div>
+        <p id="temp" class="temp"> °C </p>
+        <p id="condition"> </p>
         <div class="details">
-          <span>Humidity: <b id="humidity">40%</b></span>
-          <span>Wind: <b id="wind">8 km/h</b></span>
+          <span>Humidity: <b id="humidity">-- %</b></span>
+          <span>Wind: <b id="wind">--km/h</b></span>
         </div>
       </section>
 
@@ -39,5 +39,6 @@
     </main>
 
     <script src="script.js"></script>
+    
   </body>
 </html>

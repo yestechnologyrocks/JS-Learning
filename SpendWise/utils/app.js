@@ -73,6 +73,14 @@ export const App = {
     DOM.categoryFilter.addEventListener("change", () => {
       UI.render();
     });
+
+    DOM.nameFilter.addEventListener("click", () => {
+      UI.sortExpenses("name");
+    });
+
+    DOM.categoryFilter.addEventListener("click", () => {
+      UI.sortExpenses("category");
+    });
   },
   init() {
     Storage.load();

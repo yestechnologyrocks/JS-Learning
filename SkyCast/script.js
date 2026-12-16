@@ -15,6 +15,13 @@ const condition = document.querySelector("#condition");
 const icon = document.querySelector("#icon");
 const forecast = document.querySelector("#forecast");
 
+const recentContainer = document.querySelector("#recent");
+const unitToggle = document.querySelector("#unit-toggle");
+
+const locationButton = document.querySelector("#location-btn")
+
+   let currentUnit = localStorage.getItem("temperatureUnit") || "C";
+   let currentWeatherData = null;
 
 //Get city cooredinates
 async function getCoordinates(city) {
@@ -69,12 +76,13 @@ function showCurrent(city, weather) {
 
 cityName.textContent = `${city.name}, ${city.country}`;
 
-  temperature.textContent =
-    `${Math.round(weather.current.temperature_2m)}°C`;
+const temp =convertTemperature(weather.current.temperature_2m);
+
+temperature.textContent = `${Math.round(temp)}°${currentUnit}`;
 
   const weatherInfo = describe(weather.current.weather_code);
   
-    icon.textContent = weatherInfo.icon;
+   icon.textContent = weatherInfo.icon;
 
    condition.textContent = weatherInfo.text;
 
@@ -90,32 +98,24 @@ cityName.textContent = `${city.name}, ${city.country}`;
 form.addEventListener('submit', async (event) => {
 event.preventDefault();
 
-const city = searchInput.value.trim();
+const cityName = searchInput.value.trim();
 
 //Ignore empty input
-if (!city) {
+if (!cityName) {
+    status.textContent = "Please enter a city name."
     return;
 }
 
 try {
 status.textContent = "Loading...";
 
-const place = await getCoordinates(city);
+const city = await getCoordinates(cityName);
 
-if (!place) {
-    status.textContent = "City not found";
-    return;
-}
-const weather = await getWeather(
-    place.latitude,
-    place.longitude
-);
+ await loadWeather(city)
 
 //Display current weather
- showCurrent(place, weather);
+ addRecentCity(city);
 
-//Display 5-day forecast
- showForecast(weather.daily);
 
 // Clear status message
 status.textContent = "";
@@ -124,8 +124,9 @@ status.textContent = "";
      searchInput.value = "";
 
 }catch (error) {
-    console.error(error);
+   
     status.textContent = "Somthing went wrong. Please try again.";
+     console.error(error);
 }
 });
 
@@ -146,8 +147,8 @@ function showForecast(daily) {
         const weatherInfo = describe(daily.weather_code[i]);
 
         // Gets maximum and minimum temperatures.
-        const maxTemp = Math.round(daily.temperature_2m_max[i]);
-        const minTemp = Math.round(daily.temperature_2m_min[i]);
+        const maxTemp = convertTemperature(daily.temperature_2m_max[i]);
+        const minTemp = convertTemperature(daily.temperature_2m_min[i]);
 
         // Creates a forecast card.
         const card = document.createElement("div");
@@ -168,3 +169,129 @@ function showForecast(daily) {
         forecast.appendChild(card);
     }
 }
+
+// recentCities searches (keep the last 5, no duplicates)
+let recentCities = JSON.parse(localStorage.getItem('recentCities')) || [];
+
+function addRecentCity(city) {
+recentCities = [city, ...recentCities.filter(c => c !== city)].slice(0, 5);
+localStorage.setItem('recentCities', JSON.stringify(recentCities));
+
+displayRecentCities();
+}
+
+function displayRecentCities() {
+   recentContainer.innerHTML = " ";
+
+   recentCities.forEach((city) => {
+    const button = document.createElement("button");
+
+    button.textContent = city.name;
+    button.classList.add("city-chip");
+
+    button.addEventListener("click", () => {
+    loadWeather(city);
+
+    });
+
+    recentContainer.appendChild(button);
+   });
+   }
+
+   async function loadWeather(city) {
+  try {
+    status.textContent = "Loading weather...";
+
+    const weather = await getWeather(city.latitude, city.longitude);
+
+    currentWeatherData = {
+      city: city,
+      weather: weather
+    };
+
+    showCurrent(city, weather);
+    showForecast(weather.daily);
+
+    status.textContent = "";
+
+  } catch (error) {
+    status.textContent = "Unable to load weather.";
+    console.error(error);
+  }
+   }
+
+
+
+
+   unitToggle.addEventListener("click", () => {
+
+    currentUnit = currentUnit === "C" ? "F" : "C";
+
+    //Remember selected unit
+    localStorage.setItem("temperatureUnit", currentUnit);
+
+  if(currentWeatherData) {
+    showCurrent (
+        currentWeatherData.city,
+        currentWeatherData.weather
+    );
+    showForecast(currentWeatherData.weather.daily); 
+  }
+   });
+
+
+   //conversion function
+   function convertTemperature(temp) {
+
+    if (currentUnit === "F") {
+        return (temp * 9/5)+ 32;
+    }
+    return temp;
+   }
+
+//location button 
+locationButton.addEventListener("click", () => {
+    if(!navigation.geolocation) {
+        status.textContent = "Geolocation is not supported."
+        return;
+    }
+    status.textContent = "Getting your location...";
+
+    navigation.geolocation.getCurrentPosition(
+        async (position) => {
+
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+
+            const city = {
+                name: "My Location",
+                latitude: latitude,
+                longitude: longitude
+            };
+
+            await loadWeather(city);
+        },
+
+        (error) => {
+            status.textContent = "Unable to access your location.";
+            console.log(error);
+        }
+    );
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+
+    //restore temperature unit
+    unitToggle.textContent = currentUnit === "C" ? "°C / °F" : "°F / °C";
+
+    //Display recent cities
+    displayRecentCities();
+
+    //load last searched city
+    if (recentCities.length > 0) {
+
+        const lastCity = recentCities[0];
+        
+        loadWeather(lastCity);
+    }
+});

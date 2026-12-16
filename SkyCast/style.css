@@ -61,6 +61,7 @@ button {
   background: rgba(255, 255, 255, 0.25);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.4);
+  cursor: pointer;
 }
 
 #unit-toggle:hover {
@@ -116,6 +117,21 @@ button {
   gap: 8px;
   margin-bottom: 12px;
   font-size: 13px;
+}
+
+.city-chip {
+  padding: 8px 16px;
+  border: 1px solid var(--primary);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.city-chip:hover {
+  background: var(--primary);
+  color: white;
 }
 
 /* STATUS MESSAGE */

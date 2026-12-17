@@ -1,5 +1,6 @@
 Day 5: Polish and deploy
 Goal: a live, mobile-friendly app whose look changes with the weather.
+
 // Background follows the weather
 document.body.className = ''; // reset
 if (code === 0) document.body.classList.add('sunny');
@@ -12,6 +13,7 @@ body.sunny { background: linear-gradient(135deg, #f9d423, #ff4e50); }
 body.cloudy { background: linear-gradient(135deg, #bdc3c7, #2c3e50); }
 body.rainy { background: linear-gradient(135deg, #4b79a1, #283e51); }
 body.stormy { background: linear-gradient(135deg, #232526, #414345); }
+
 Checklist
 ☐ Background gradient changes with the current weather, with a smooth transition
 ☐ Show the date and time of the last update

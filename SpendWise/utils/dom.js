@@ -16,6 +16,7 @@ export const DOM = {
 
   search: document.querySelector("#search"),
   categoryFilter: document.querySelector("#category-filter"),
+  themeToggle: document.querySelector("#theme-toggle"),
 
   get submitButton() {
     return this.form.querySelector('[type="submit"]');

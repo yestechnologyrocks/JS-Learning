@@ -7,6 +7,9 @@ import { ExpenseService } from "./expenseService.js";
 import { formatINRCompact } from "./currency.js";
 import { Summary } from "./summary.js";
 import { App } from "./app.js";
+import { Helpers } from "./helper.js";
+const themeButton = DOM.themeToggle;
+
 export const UI = {
   clearForm() {
     DOM.form.reset();
@@ -57,7 +60,7 @@ export const UI = {
       amountCell.textContent = formatINRCompact(expense.amount);
 
       const dateCell = document.createElement("td");
-      dateCell.textContent = expense.date;
+      dateCell.textContent = Helpers.formatDate(expense.date);
 
       const actionCell = document.createElement("td");
 
@@ -130,7 +133,7 @@ export const UI = {
       amountCell.textContent = formatINRCompact(expense.amount);
 
       const dateCell = document.createElement("td");
-      dateCell.textContent = expense.date;
+      dateCell.textContent = Helpers.formatDate(expense.date);
 
       const actionCell = document.createElement("td");
 
@@ -166,4 +169,18 @@ export const UI = {
       DOM.expenseList.appendChild(row);
     });
   },
+
+themeToggle() {
+    const body = document.body;
+    const currentTheme = body.getAttribute("data-theme") || "light";
+    const newTheme = currentTheme === "light" ? "dark" : "light";
+    body.setAttribute("data-theme", newTheme)
+    themeButton.textContent = newTheme === "light" ? "Dark Mode" : "Light Mode";
+},
+
+init() {
+themeButton.addEventListener("click", () => {
+    this.themeToggle();
+  });
+}
 };

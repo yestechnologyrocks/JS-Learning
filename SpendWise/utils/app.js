@@ -6,6 +6,7 @@ import { DOM } from "./dom.js";
 import { Validation } from "./validation.js";
 import { State } from "./state.js";
 import { ExpenseService } from "./expenseService.js";
+import { Helpers } from "./helper.js";
 
 export const App = {
   handleSubmit(event) {
@@ -63,6 +64,8 @@ export const App = {
     DOM.date.addEventListener("change", () => {
       Validation.checkForm();
     });
+    
+    DOM.date.max = Helpers.getDateInYYYYMMDD(new Date());
 
     // Search
     DOM.search.addEventListener("input", () => {
@@ -81,6 +84,7 @@ export const App = {
     DOM.categoryFilter.addEventListener("click", () => {
       UI.sortExpenses("category");
     });
+
   },
   init() {
     Storage.load();
@@ -90,6 +94,8 @@ export const App = {
     this.initEvents();
 
     UI.render();
+
+    UI.init();
 
     console.log("Expense Tracker initialized successfully!");
   },

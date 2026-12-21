@@ -9,6 +9,7 @@ import { Summary } from "./summary.js";
 import { App } from "./app.js";
 import { Helpers } from "./helper.js";
 const themeButton = DOM.themeToggle;
+const emptyMessage = DOM.emptyMessage;
 
 export const UI = {
   clearForm() {
@@ -33,7 +34,8 @@ export const UI = {
 
     Validation.clearError();
   },
-  render() {
+  render()  {
+ 
     DOM.expenseList.innerHTML = "";
 
     const searchValue = DOM.search.value.toLowerCase().trim();
@@ -43,6 +45,21 @@ export const UI = {
       searchValue,
       selectedCategory
     );
+
+     // Empty state
+    if (filteredExpenses.length === 0) {
+
+         const row = document.createElement("tr");
+        row.classList.add("empty-row");
+
+        const cell = document.createElement("td");
+        cell.colSpan = 6;
+        cell.textContent = "No expenses yet. Add your first Expenses!";
+
+        row.appendChild(cell);
+        DOM.expenseList.appendChild(row);
+        // emptyMessage.style.display = "table-row";
+    } else {
 
     filteredExpenses.forEach((expense, index) => {
       const row = document.createElement("tr");
@@ -95,7 +112,7 @@ export const UI = {
 
       DOM.expenseList.appendChild(row);
     });
-
+  }
     Summary.update();
   },
   sortExpenses(sortBy) {

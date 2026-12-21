@@ -282,12 +282,17 @@ console.log(temp);
           longitude: longitude,
         };
 
-        await loadWeather(city);
+        const weather = await getWeather(latitude, longitude);
+
+        showCurrent(city, weather);
+
+         // Clear status message
+      status.textContent = "";
+
       },
 
       (error) => {
         status.textContent = "Unable to access your location.";
-        console.log(error);
       },
     );
   });
@@ -306,7 +311,6 @@ console.log(temp);
       loadWeather(lastCity);
     }
   });
-  // localStorage.removeItem("recentCities");
 
 
   function changeBackground(code) {

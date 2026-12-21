@@ -23,7 +23,6 @@ export const App = {
 
     const expense = {
       id: State.editingId !== null ? State.editingId : Date.now(),
-
       title: DOM.title.value.trim(),
       amount: Number(DOM.amount.value),
       category: DOM.category.value,
@@ -31,18 +30,18 @@ export const App = {
     };
 
     ExpenseService.addOrUpdate(expense);
-
+    
     UI.clearForm();
     UI.render();
   },
   deleteExpense(id) {
     ExpenseService.delete(id);
 
-    UI.clearFormIfEditing?.();
+    // UI.clearFormIfEditing?.();
 
-    if (State.editingId === null) {
-      DOM.submitButton.textContent = "Add";
-    }
+    // if (State.editingId === null) {
+    //   DOM.submitButton.textContent = "Add";
+    // }
 
     UI.render();
   },

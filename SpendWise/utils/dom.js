@@ -18,6 +18,9 @@ export const DOM = {
   categoryFilter: document.querySelector("#category-filter"),
   themeToggle: document.querySelector("#theme-toggle"),
 
+expenseList: document.querySelector("#expense-list"),
+emptyMessage: document.querySelector("#empty-message"),
+
   get submitButton() {
     return this.form.querySelector('[type="submit"]');
   },

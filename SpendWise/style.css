@@ -288,22 +288,22 @@ tbody tr:hover {
     background-color: #d93636;
 }
 
-.empty-state {
+#empty-message {
     text-align: center;
     padding: 25px;
     color:var(--text);
     font-size: 15px;
 }
 
-#empty-message {
+/* #empty-message {
     display: none;
-}
+} */
 
-#empty-message td {
+/* #empty-message td {
     text-align: center;
     padding: 20px;
     color: #94a3b8;
-}
+} */
 
 
 /* ===== BREAKDOWN ===== */

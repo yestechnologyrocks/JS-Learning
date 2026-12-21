@@ -2,6 +2,8 @@
 
 import { State } from "./state.js";
 import { Storage } from "./storage.js";
+
+// CRUD
 export const ExpenseService = {
   getAll() {
     return State.expenses;

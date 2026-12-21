@@ -12,7 +12,7 @@ We define variables inside it so they can be reused throughout the stylesheet. *
 
 /* DARK THEME */
 
-.dark{
+body[data-theme="dark"] {
     --primary: #A29BFE;
     --bg: #121212;
     --text: #FFFFFF;
@@ -20,6 +20,18 @@ We define variables inside it so they can be reused throughout the stylesheet. *
     --border: #444444;
     --secondary-text: #CCCCCC;
 }
+
+/* LIGHT THEME */
+
+body[data-theme="light"] {
+    --primary: #6C63FF;
+    --bg: #F8F9FE;
+    --text: #22223B;
+    --card-bg: #FFFFFF;
+    --border: #E5E7EB;
+    --secondary-text: #6B7280;
+}
+
 
 /* ===== GLOBAL STYLING ===== */
 
@@ -84,7 +96,7 @@ header h1 {
 .card {
     flex: 1;
     background-color: var(--card-bg);
-    color: var(--text);
+    color: var(--border);
     padding: 25px;
     border-radius: 12px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.08);
@@ -243,9 +255,9 @@ tbody tr:nth-child(even) {
     background-color:var(--bg);
 }
 
-/* tbody tr:hover {
-    background-color: var(--secondary-text);
-} */
+tbody tr:hover {
+    background-color: var(--border);
+} 
 
 /* ===== ACTION BUTTONS ===== */
 
@@ -276,22 +288,22 @@ tbody tr:nth-child(even) {
     background-color: #d93636;
 }
 
-/* .empty-state {
+#empty-message {
     text-align: center;
     padding: 25px;
     color:var(--text);
     font-size: 15px;
-} */
-
-#empty-message {
-    display: none;
 }
 
-#empty-message td {
+/* #empty-message {
+    display: none;
+} */
+
+/* #empty-message td {
     text-align: center;
     padding: 20px;
     color: #94a3b8;
-}
+} */
 
 
 /* ===== BREAKDOWN ===== */

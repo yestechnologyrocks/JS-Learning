@@ -15,6 +15,30 @@ body {
   padding: 30px 15px;
   background: linear-gradient(135deg, #74ebd5, #9face6);
   color: #ffffff;
+  transition: background 0.5s ease;
+}
+
+body.sunny {
+  background: linear-gradient(135deg, #f9d423, #ff4e50);
+}
+
+body.cloudy {
+  background: linear-gradient(135deg, #bdc3c7, #2c3e50);
+}
+
+body.rainy {
+  background: linear-gradient(135deg, #4b79a1, #283e51);
+}
+
+body.stormy {
+  background: linear-gradient(135deg, #232526, #414345);
+}
+
+#last-updated {
+  font-size: 13px;
+  color: #666;
+  text-align: center;
+  margin-top: 15px;
 }
 
 /* MAIN APP CONTAINER */
@@ -53,6 +77,12 @@ button {
   font-size: 14px;
   font-weight: 600;
   transition: all 0.3s ease;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 8px solid #ff9800;
+  outline-offset: 3px;
 }
 
 #unit-toggle {

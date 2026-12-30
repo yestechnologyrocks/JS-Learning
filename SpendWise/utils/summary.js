@@ -1,6 +1,7 @@
 import { ExpenseService } from "./expenseService.js";
 import { DOM } from "./dom.js";
 import { formatINRCompact } from "./currency.js";
+
 export const Summary = {
   update() {
     const expenses = ExpenseService.getAll();
